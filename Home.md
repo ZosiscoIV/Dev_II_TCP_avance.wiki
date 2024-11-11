@@ -1,7 +1,10 @@
 # Les mécanismes mis en oeuvre pour garantir la fiabilité de la transmission :
 TCP est considéré comme fiable car il est prévu pour éviter les dégâts ou l’altération de la trame, les trames perdues ou encore celles dupliquées ou même reçue dans le désordre.
+
 Pour éviter les erreurs de transmission, il existe un champ checksum dans l’en-tête permettant de détecter certaines erreurs de transmission qui auraient altérés la trame.
+
 Pour s’assurer que la totalité des informations est bien envoyée, un numéro de séquence est assigné à chaque octet transféré, chaque segment porte celui de son premier octet, l’émetteur attend ensuite une réponse du récepteur pour signaler qu’il a bien reçu le segment, c’est ce qu’on appelle un ACK. Si l’émetteur ne reçoit pas d’ACK dans le délai de son timer de retransmission, il renvoi directement le segment. Ces numéros de séquence permettent ensuite au récepteur de redemander les numéros manquant à l’émetteur, d’éliminer les trames dupliquées et de les remettre dans l’ordre si celle-ci sont arrivée dans un ordre différent.
+
 Le ACK permet également de demander les données suivantes à l’émetteur, par exemple, un ACK 127 signifierait que les données jusqu’à l’octet n°126 ont bien été reçue et que le suivant attendu est le n°127.
 
 ![illustration transmission](https://github.com/ZosiscoIV/Dev_II_TCP_avance/blob/main/Image2.png)
