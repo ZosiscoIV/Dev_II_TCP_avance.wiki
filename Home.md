@@ -13,7 +13,7 @@ Le ACK permet également de demander les données suivantes à l’émetteur, pa
 # Les mécanismes de contrôle de congestion :
 En début d’échange, nous sommes en Slow Start, donc la taille de fenêtre est basse et augmente progressivement (la taille de fenêtre étant la quantité de données en cours d’échange entre l’émetteur et le récepteur). Celle-ci augmente jusqu’à la taille maximale de l’un des deux communicants. En cas de perte de paquet, un Fast Retransmit à lieu, qui permet de renvoyer ce qui a été perdu et la taille de fenêtre est remise à une taille basse, ce qui permet d’éviter trop de pertes de paquets et de remonter ensuite progressivement vers une taille de fenêtre plus importante.
 
-![illustration window size](https://github.com/ZosiscoIV/Dev_II_TCP_avance/blob/main/Image1.png)
+![illustration window size](https://github.com/ZosiscoIV/Dev_II_TCP_avance/blob/main/image1.png)
  
 
 
