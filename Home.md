@@ -24,8 +24,9 @@ L'algorithme de contrôle de congestion illustrer ci-dessous est TCP New Reno. L
 
 
 
-Bibliographie :
--Postel, J. (1981). Transmission Control Protocol (RFC 793). https://www.rfc-editor.org/rfc/rfc793
+### Bibliographie :
+
+- Postel, J. (1981). Transmission Control Protocol (RFC 793). https://www.rfc-editor.org/rfc/rfc793
 - https://vvandenschrieck.github.io/syllabus-admin-I/2-couche-transport/2.3.%20TCP.html
 - https://www.youtube.com/watch?v=IRXP1vJ6-vM&ab_channel=ChrisGreer
 - https://www.tetcos.com/pdf/Experiments/TCP-Congestion-Control-Algorithms.pdf
