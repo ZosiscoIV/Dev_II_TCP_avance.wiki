@@ -5,18 +5,25 @@ Les pings sur les noms ne fonctionnent pas, que ce soit interne ou externe (bad 
 ## Collecte des symptômes
 
 
-### Nommez-le
-Indiquez sur quelle machine (ou lien) vous l'utilisez, et avec quels paramètres 
-Donnez un screenshot de l'output obtenu 
-Indiquez ce que vous déduisez de cet output
-Liste des outils : Wireshark, ping, traceroute, ip a, dig/nslookup, netstat, affichage de fichiers systèmes, affichage de logs, nmap, ... 
+### Dig
+Sur le poste du directeur (dig @192.168.0.2 soa.woodytoys.lab)
+![](https://github.com/ZosiscoIV/Dev_II_TCP_avance/blob/main/image-t1-1.png)
+
+Pas d'IP en retour et status : REFUSED.
+En revanche, aucun problème pour ce même dig sur l'ip du SOA qui renvoie bien l'IP demandée avec le status : NOERROR
+
+### Fichier named.conf du resolveur (comme le SOA répond correctement mais pas resolveur pour le dig ci-dessus)
+![](https://github.com/ZosiscoIV/Dev_II_TCP_avance/blob/main/image-t1-2.png)
+L'addresse IP du réseau dans allow-recursion est incorrecte, cela pourrait expliquer le fait que le résolveur refuse de répondre aux requêtes bien qu'il les reçoit (allow-recursion étant les adresses pour lesquelles le résolveur accepte de faire des requêtes récursives pour répondre aux query)
 
 ## Description du problème 
-Où se trouve l'erreur?   
-Quel est le lien entre les symptômes et cette erreur? 
-Proposition de solution 
-Que faire pour régler le problème? 
-Comment valider que le problème est effectivement résolu? Donnez les commandes à utiliser et prouver que le bug est résolu en montrant l'output obtenu.
+Dans le fichier de configuration du résolveur, le allow-recursion est incorrect, ce qui empêche les machines du réseau 192.168.0.0/24 de faire des requêtes au résolveur.
+Le lien entre tout les symptômes était que les pings ne fonctionnaient pas sur les noms des machines uniquement et uniquement sur le résolveur.
+
+## Proposition de solution 
+Pour régler le problème, il suffit de changer le réseau dans allow-recursion de 192.168.1.0/24 à 192.168.0.0/24.
+Le problème est ensuite résolu et le dig précédent fonctionne ensuite correctement (il donne bien l'IP souhaitée avec le status : NOERROR) ainsi que les pings vers des noms de machines tel que www.google.com ou www.woodytoys.lab.
+![](https://github.com/ZosiscoIV/Dev_II_TCP_avance/blob/main/image-t1-3.png)
 
 # Exercice 2
 ## Identification du problème
@@ -34,7 +41,8 @@ Liste des outils : Wireshark, ping, traceroute, ip a, dig/nslookup, netstat, aff
 ## Description du problème 
 Où se trouve l'erreur?   
 Quel est le lien entre les symptômes et cette erreur? 
-Proposition de solution 
+
+## Proposition de solution 
 Que faire pour régler le problème? 
 Comment valider que le problème est effectivement résolu? Donnez les commandes à utiliser et prouver que le bug est résolu en montrant l'output obtenu.
 
@@ -54,6 +62,7 @@ Liste des outils : Wireshark, ping, traceroute, ip a, dig/nslookup, netstat, aff
 ## Description du problème 
 Où se trouve l'erreur?   
 Quel est le lien entre les symptômes et cette erreur? 
-Proposition de solution 
+
+## Proposition de solution 
 Que faire pour régler le problème? 
 Comment valider que le problème est effectivement résolu? Donnez les commandes à utiliser et prouver que le bug est résolu en montrant l'output obtenu.
