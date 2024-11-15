@@ -14,6 +14,7 @@ En revanche, aucun problème pour ce même dig sur l'ip du SOA qui renvoie bien 
 
 ### Fichier named.conf du resolveur (comme le SOA répond correctement mais pas resolveur pour le dig ci-dessus)
 ![](https://github.com/ZosiscoIV/Dev_II_TCP_avance/blob/main/image-t1-2.png)
+
 L'addresse IP du réseau dans allow-recursion est incorrecte, cela pourrait expliquer le fait que le résolveur refuse de répondre aux requêtes bien qu'il les reçoit (allow-recursion étant les adresses pour lesquelles le résolveur accepte de faire des requêtes récursives pour répondre aux query)
 
 ## Description du problème 
