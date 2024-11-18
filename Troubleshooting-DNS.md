@@ -27,26 +27,49 @@ Le problème est ensuite résolu et le dig précédent fonctionne ensuite correc
 
 ![](https://github.com/ZosiscoIV/Dev_II_TCP_avance/blob/main/image-t1-3.png)
 
+
+
+
+
+
+***
+
 # Exercice 2
 ## Identification du problème
-Expliquez, du point de vue de l'utilisateur, ce qui ne marche pas dans l'infrastructure.  Utilisez pour cela les outils utilisateurs (ping, links, mutt, ...) et montrez les outputs obtenus.  
+L'utilisateur ne peut pas réaliser de ping vers le réseau interne, il peut par contre contacter l'extérieur (ex : www.google.com)
+![](https://github.com/ZosiscoIV/Dev_II_TCP_avance/blob/main/image-t2-1.png)
 
 ## Collecte des symptômes
-Quels outils d'investigation sont intéressants dans cette situation ? Pour chacun d'eux : 
 
-### Nommez-le
-Indiquez sur quelle machine (ou lien) vous l'utilisez, et avec quels paramètres 
-Donnez un screenshot de l'output obtenu 
-Indiquez ce que vous déduisez de cet output
-Liste des outils : Wireshark, ping, traceroute, ip a, dig/nslookup, netstat, affichage de fichiers systèmes, affichage de logs, nmap, ... 
+### Dig + Wireshark
+J'ai lancé des captures Wireshark entre le poste de direction et le switch pour voir si il avait des réponses aux digs ci-dessous ainsi qu'un capture entre le switch et le SOA
+J'ai réalisé un dig sur le poste de direction pour le resolver puis pour le soa pour avoir l'ip de www.woodytoys.lab.
+Je n'ai pas eu l'ip dans les 2 cas mais dans le cas du SOA, je n'ai même pas su le contacter.
+Sur ma capture Wireshark entre le switch et le SOA, je vois que le SOA n'est pas joignable (image ci-dessous).
+
+![](https://github.com/ZosiscoIV/Dev_II_TCP_avance/blob/main/image-t2-2.png)
+
+J'en déduis que la configuration du SOA est probablement en cause.
+
+### fichier named.conf du SOA
+
+Je remarque dans la config que le listen-on est configuré sur l'adresse de loopback, le SOA n'accepte donc que de s'écouter lui même
 
 ## Description du problème 
-Où se trouve l'erreur?   
-Quel est le lien entre les symptômes et cette erreur? 
+L'erreur se trouve dans le fichier de configuration du SOA, au niveau du listen-on qui n'autorise pas d'autres adresse que lui même à communiquer avec lui.
+![](https://github.com/ZosiscoIV/Dev_II_TCP_avance/blob/main/image-t2-3.png)
 
 ## Proposition de solution 
-Que faire pour régler le problème? 
-Comment valider que le problème est effectivement résolu? Donnez les commandes à utiliser et prouver que le bug est résolu en montrant l'output obtenu.
+Pour régler le problème, il suffit ici de spécifier listen-on{ any; }; (car la sécurité est quand même assurée au niveau du allow-query), ce qui permettra de communiquer avec le SOA depuis les postes utilisateurs (et surtout au résolveur qui sera le seul à communiquer directement avec lui).
+Comme illustré ci-dessous, tout se passe ensuite comme prévu et le resolveur sait à nouveau interroger le SOA pour ce qui concerne la zone interne et fournir une réponse aux postes utilisateurs. 
+![](https://github.com/ZosiscoIV/Dev_II_TCP_avance/blob/main/image-t2-4.png)
+
+
+
+
+
+
+***
 
 # Exercice 3
 ## Identification du problème
