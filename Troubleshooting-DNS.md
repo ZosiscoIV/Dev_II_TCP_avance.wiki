@@ -9,7 +9,7 @@ Les pings sur les noms ne fonctionnent pas, que ce soit interne ou externe (bad 
 Sur le poste du directeur (dig @192.168.0.2 soa.woodytoys.lab)
 ![](https://github.com/ZosiscoIV/Dev_II_TCP_avance/blob/main/image-t1-1.png)
 
-Pas d'IP en retour et status : REFUSED.
+Pas d'IP en retour et status : REFUSED. Dans les logs du resolveur, on peut également qu'il a refusé de répondre mais qu'il a bien reçu la demande.
 En revanche, aucun problème pour ce même dig sur l'ip du SOA qui renvoie bien l'IP demandée avec le status : NOERROR
 
 ### Fichier named.conf du resolveur (comme le SOA répond correctement mais pas resolveur pour le dig ci-dessus)
