@@ -76,6 +76,10 @@ Comme illustré ci-dessous, tout se passe ensuite comme prévu et le resolveur s
 ## Identification du problème
 Expliquez, du point de vue de l'utilisateur, ce qui ne marche pas dans l'infrastructure.  Utilisez pour cela les outils utilisateurs (ping, links, mutt, ...) et montrez les outputs obtenus.  
 
+
+![image-t3-1](https://github.com/user-attachments/assets/af02092d-27b8-4d08-81b9-f7718861a343)
+
+
 ## Collecte des symptômes
 Quels outils d'investigation sont intéressants dans cette situation ? Pour chacun d'eux : 
 
