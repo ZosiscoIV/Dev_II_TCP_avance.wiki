@@ -74,25 +74,34 @@ Comme illustré ci-dessous, tout se passe ensuite comme prévu et le resolveur s
 
 # Exercice 3
 ## Identification du problème
-Expliquez, du point de vue de l'utilisateur, ce qui ne marche pas dans l'infrastructure.  Utilisez pour cela les outils utilisateurs (ping, links, mutt, ...) et montrez les outputs obtenus.  
+L'utilisateur ne peut pas réaliser de ping vers le réseau interne, il peut par contre contacter l'extérieur, tout comme lors de l'exercice 2 (ex : www.google.com)
 
 
 ![image-t3-1](https://github.com/user-attachments/assets/af02092d-27b8-4d08-81b9-f7718861a343)
 
 
 ## Collecte des symptômes
-Quels outils d'investigation sont intéressants dans cette situation ? Pour chacun d'eux : 
 
-### Nommez-le
-Indiquez sur quelle machine (ou lien) vous l'utilisez, et avec quels paramètres 
-Donnez un screenshot de l'output obtenu 
-Indiquez ce que vous déduisez de cet output
-Liste des outils : Wireshark, ping, traceroute, ip a, dig/nslookup, netstat, affichage de fichiers systèmes, affichage de logs, nmap, ... 
+### Dig
+Sur le poste du directeur (dig @192.168.0.3 www.woodytoys.lab) ainsi que sur le resolveur (dig @192.168.0.3 www.woodytoys.lab), les deux répondent correctement et me donnent l'ip 192.168.0.4
+
+![image-t3-2](https://github.com/user-attachments/assets/512402f8-3cb0-471d-9300-fb3b0cfef985)
+
+
+![image-t3-3](https://github.com/user-attachments/assets/c93d70f6-aa64-489d-8bf8-22d388d2708f)
+
+J'en déduis que le problème se trouve dans la configuration du resolveur, probablement au niveau de la zone woodytoys.lab ou l'ip du SOA est peut-être mauvaise.
 
 ## Description du problème 
-Où se trouve l'erreur?   
-Quel est le lien entre les symptômes et cette erreur? 
+Le problème se situe bien au niveau de la configuration du resolveur, la zone woodytoys.lab n'étant pas présente du tout, il tente d'en faire la résolution en contactant le serveur racine qui ne sait donc pas lui répondre.
 
 ## Proposition de solution 
-Que faire pour régler le problème? 
-Comment valider que le problème est effectivement résolu? Donnez les commandes à utiliser et prouver que le bug est résolu en montrant l'output obtenu.
+Pour régler ce problème, il suffit d'ajouter ceci au fichier de configuration du resolveur :
+
+![image-t3-4](https://github.com/user-attachments/assets/96d889aa-9c98-4b28-a9ea-d9f7853ce613)
+
+Les pings vers www.woodytoys.lab fonctionnent ensuite correctement : 
+
+![image-t3-5](https://github.com/user-attachments/assets/3b0c9834-e999-4472-87f7-a0407a680642)
+
+
