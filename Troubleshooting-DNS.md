@@ -57,6 +57,7 @@ Je remarque dans la config que le listen-on est configuré sur l'adresse de loop
 
 ## Description du problème 
 L'erreur se trouve dans le fichier de configuration du SOA, au niveau du listen-on qui n'autorise pas d'autres adresse que lui même à communiquer avec lui.
+
 ![](https://github.com/ZosiscoIV/Dev_II_TCP_avance/blob/main/image-t2-3.png)
 
 ## Proposition de solution 
