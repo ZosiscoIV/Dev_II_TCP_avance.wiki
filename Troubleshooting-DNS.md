@@ -1,6 +1,9 @@
 **Bontems Antoine 2TL2**
 
 
+Comme précisé oralement jeudi 21/11, les "forwards only" manquant n'étant pas intentionnels, ils ne sont pas précisés dans se rapport.
+
+
 # Exercice 1
 ## Identification du problème
 Les pings sur les noms ne fonctionnent pas, que ce soit interne ou externe (bad address pour www.google.com tout comme pour www.woodytoys.lab) 
