@@ -23,8 +23,8 @@ Lors de l'exécution de la commande netstat -nlt sur le serveur web, on peut voi
 On peut en déduire que le serveur écoute sur 2 ports, le 80 et le 8000.
 
 
-### apache2ctl -S
-Lors de l'exécution de la commande, on peut voir que le port pour la page blog est le 8000.
+### Apache2ctl -S
+Lors de l'exécution de la commande sur le serveur web, on peut voir que le port pour la page blog est le 8000.
 
 ![image](https://github.com/user-attachments/assets/b63118a6-d1bb-49aa-8b69-e1914aa048bd)
 
@@ -70,13 +70,56 @@ Le site est ensuite accessible via son nom uniquement.
 
 # Exercice 2
 ## Identification du problème
+Le site http://www.woodytoys.lab refuse de s'afficher, par contre, la page d'accueil est bel et bien accessible via http://www.woodytoys.lab/index.html.  Le blog, quant à lui, est accessible dans les 2 cas.
 
 ## Collecte des symptômes
 
-### Outils 1
+### Apache2ctl -S
 
-### Outils 2
+![image](https://github.com/user-attachments/assets/16e01059-4fd7-4f43-b8f7-0641ec51acb0)
+
+La configuration ne semble pas présenter de problèmes flagrants lors de l'exécution de la commande sur le serveur web.
+
+### Fichier access.log
+
+![image](https://github.com/user-attachments/assets/92827725-c851-4db2-9a5a-1323b9519452)
+
+On peut remarquer que la requête où le "index.html" n'est pas spécifié depuis le poste directeur aboutit en une erreur 404, ce qui peut également être constaté via un links :
+
+![image](https://github.com/user-attachments/assets/237a07d5-3171-4e0f-9192-ba685b56eeb5)
+
+### Réflexion
+
+Le problème pourrait se trouver au niveau du module dir.conf sur le serveur web, mais le problème serait alors identique pour les deux pages, le problème pourrait donc venir de la config de la page WWW.
+
 
 ## Description du problème 
 
+En allant jeter un oeil dans la config de la page WWW, il est possible de voir ceci :
+
+![image](https://github.com/user-attachments/assets/ac55ef15-fd0f-46c8-92aa-46da4e42b065)
+
+On peut y voir la directive DirectoryIndex qui prend comme valeur "home.html".
+Cette directive est également présente dans le module dir.conf mais prend ici la valeur "index.html".
+Celle qui sera prise pour la page est donc celle présente directement dans la config, donc ici, "home.html".
+
+Le problème ici est donc que lors d'une requête sans chemin précisé, le fichier pris par défaut est celui de la directive DirectoryIndex, dans le cas de la page blog, tout va bien car c'est celle par défaut du dir.conf qui est prise en compte mais dans celui de la page WWW, le fichier cherché est "home.html", qui n'existe donc pas et ne peux pas être trouvé par le serveur.
+
 ## Proposition de solution 
+
+Une solution possible serait de tout simplement renommer le fichier "index.html" de la page WWW en "home.html".
+
+Une autre serait de simplement retiré la directive DirectoryIndex du fichier de config de la page WWW ou de la remettre à la valeur "index.html".
+
+![image](https://github.com/user-attachments/assets/83d21b67-cb49-451b-b402-0e382ad84169)
+
+Il suffit ensuite de reload le service :
+
+![image](https://github.com/user-attachments/assets/6fd46012-de3b-4c10-846f-68d557bec755)
+
+Tout fonctionne ensuite correctement : 
+
+![image](https://github.com/user-attachments/assets/a08a4f06-8fd0-41ee-99ac-ef289f608966)
+
+
+TADAAAAA !!!
