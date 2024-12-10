@@ -33,7 +33,9 @@ Si le port n'est pas précisé lors du Links, on ne peut donc pas avoir la page 
 
 ## Description du problème 
 
-Le problème vient du port d'écoute de la page blog.
+Lorsque le port n'est pas spécifié dans une requête, le port par défaut utilisé est le port 80. Dans la configuration des Virtual Hosts, seul l'un des deux (www) est configuré pour écouter sur le port 80, tandis que l'autre (blog) écoute uniquement sur le port 8000. Par conséquent :
+* Une requête sur le port 80 ne peut pas être associée au Virtual Host du blog, car celui-ci n'écoute pas sur ce port.
+* Le Virtual Host de www, étant le seul à écouter sur le port 80, traite automatiquement la requête et renvoie la page correspondante.
 
 ## Proposition de solution 
 
