@@ -17,7 +17,6 @@ Lors de l'exécution depuis le poste du directeur du links, on reçoit la page W
 ### Netstat
 Lors de l'exécution de la commande netstat -nlt sur le serveur web, on peut voir ceci :
 ![image](https://github.com/user-attachments/assets/46f6cd90-fb4e-4cc7-93b3-a9eb27f92311)
-
 On peut en déduire que le serveur écoute sur 2 ports, le 80 et le 8000.
 
 
