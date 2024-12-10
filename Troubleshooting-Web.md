@@ -117,9 +117,10 @@ Il suffit ensuite de reload le service :
 
 ![image](https://github.com/user-attachments/assets/6fd46012-de3b-4c10-846f-68d557bec755)
 
-Tout fonctionne ensuite correctement : 
+Tout fonctionne ensuite correctement lorsqu'on réalise un links http://www.woodytoys.lab/ comme illustrer ci-dessous : 
 
 ![image](https://github.com/user-attachments/assets/a08a4f06-8fd0-41ee-99ac-ef289f608966)
 
 
-TADAAAAA !!!
+
+
